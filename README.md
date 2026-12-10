@@ -9,7 +9,7 @@ See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full three-person task list, mile
 | Owner | Area | Status |
 | --- | --- | --- |
 | You | Model training, saved checkpoints, prediction API | Implemented here |
-| Sparsh | Food-101 data preparation, quality checks, evaluation report | Planned |
+| Sparsh | Food-101 data preparation, quality checks, evaluation report | Implemented ([docs/data.md](docs/data.md), [evaluation/README.md](evaluation/README.md)) |
 | Saket | Upload interface, API integration, end-to-end demo | Planned |
 
 ## Quick start

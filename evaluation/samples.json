@@ -1,0 +1,146 @@
+{
+  "correct": [
+    {
+      "path": "data\\food-101\\images\\hamburger\\1404731.jpg",
+      "true_class": "hamburger",
+      "predicted_class": "hamburger",
+      "confidence": 0.9999984502792358,
+      "true_class_confidence": 0.9999984502792358
+    },
+    {
+      "path": "data\\food-101\\images\\ice_cream\\1004744.jpg",
+      "true_class": "ice_cream",
+      "predicted_class": "ice_cream",
+      "confidence": 0.9999418258666992,
+      "true_class_confidence": 0.9999418258666992
+    },
+    {
+      "path": "data\\food-101\\images\\pizza\\3581181.jpg",
+      "true_class": "pizza",
+      "predicted_class": "pizza",
+      "confidence": 0.999998927116394,
+      "true_class_confidence": 0.999998927116394
+    },
+    {
+      "path": "data\\food-101\\images\\spaghetti_bolognese\\2678935.jpg",
+      "true_class": "spaghetti_bolognese",
+      "predicted_class": "spaghetti_bolognese",
+      "confidence": 1.0,
+      "true_class_confidence": 1.0
+    },
+    {
+      "path": "data\\food-101\\images\\sushi\\3491909.jpg",
+      "true_class": "sushi",
+      "predicted_class": "sushi",
+      "confidence": 0.9999998807907104,
+      "true_class_confidence": 0.9999998807907104
+    },
+    {
+      "path": "data\\food-101\\images\\hamburger\\2419243.jpg",
+      "true_class": "hamburger",
+      "predicted_class": "hamburger",
+      "confidence": 0.9999982118606567,
+      "true_class_confidence": 0.9999982118606567
+    },
+    {
+      "path": "data\\food-101\\images\\ice_cream\\1981410.jpg",
+      "true_class": "ice_cream",
+      "predicted_class": "ice_cream",
+      "confidence": 0.9999241828918457,
+      "true_class_confidence": 0.9999241828918457
+    },
+    {
+      "path": "data\\food-101\\images\\pizza\\373847.jpg",
+      "true_class": "pizza",
+      "predicted_class": "pizza",
+      "confidence": 0.9999985694885254,
+      "true_class_confidence": 0.9999985694885254
+    },
+    {
+      "path": "data\\food-101\\images\\spaghetti_bolognese\\1384405.jpg",
+      "true_class": "spaghetti_bolognese",
+      "predicted_class": "spaghetti_bolognese",
+      "confidence": 0.9999996423721313,
+      "true_class_confidence": 0.9999996423721313
+    },
+    {
+      "path": "data\\food-101\\images\\sushi\\2903125.jpg",
+      "true_class": "sushi",
+      "predicted_class": "sushi",
+      "confidence": 0.9999994039535522,
+      "true_class_confidence": 0.9999994039535522
+    }
+  ],
+  "incorrect": [
+    {
+      "path": "data\\food-101\\images\\hamburger\\3700554.jpg",
+      "true_class": "hamburger",
+      "predicted_class": "sushi",
+      "confidence": 0.9641662836074829,
+      "true_class_confidence": 0.015790723264217377
+    },
+    {
+      "path": "data\\food-101\\images\\ice_cream\\1961230.jpg",
+      "true_class": "ice_cream",
+      "predicted_class": "sushi",
+      "confidence": 0.9729559421539307,
+      "true_class_confidence": 0.016643155366182327
+    },
+    {
+      "path": "data\\food-101\\images\\pizza\\2508636.jpg",
+      "true_class": "pizza",
+      "predicted_class": "hamburger",
+      "confidence": 0.9708642363548279,
+      "true_class_confidence": 0.01425978634506464
+    },
+    {
+      "path": "data\\food-101\\images\\spaghetti_bolognese\\1866856.jpg",
+      "true_class": "spaghetti_bolognese",
+      "predicted_class": "pizza",
+      "confidence": 0.9982516169548035,
+      "true_class_confidence": 0.0013153146719560027
+    },
+    {
+      "path": "data\\food-101\\images\\sushi\\838721.jpg",
+      "true_class": "sushi",
+      "predicted_class": "pizza",
+      "confidence": 0.894761860370636,
+      "true_class_confidence": 0.09429263323545456
+    },
+    {
+      "path": "data\\food-101\\images\\hamburger\\950766.jpg",
+      "true_class": "hamburger",
+      "predicted_class": "ice_cream",
+      "confidence": 0.9542603492736816,
+      "true_class_confidence": 0.03205954656004906
+    },
+    {
+      "path": "data\\food-101\\images\\ice_cream\\2114070.jpg",
+      "true_class": "ice_cream",
+      "predicted_class": "pizza",
+      "confidence": 0.9678699374198914,
+      "true_class_confidence": 0.01660682074725628
+    },
+    {
+      "path": "data\\food-101\\images\\pizza\\293433.jpg",
+      "true_class": "pizza",
+      "predicted_class": "spaghetti_bolognese",
+      "confidence": 0.8993496298789978,
+      "true_class_confidence": 0.08962710946798325
+    },
+    {
+      "path": "data\\food-101\\images\\spaghetti_bolognese\\34877.jpg",
+      "true_class": "spaghetti_bolognese",
+      "predicted_class": "pizza",
+      "confidence": 0.9973202347755432,
+      "true_class_confidence": 0.0026268218643963337
+    },
+    {
+      "path": "data\\food-101\\images\\sushi\\621419.jpg",
+      "true_class": "sushi",
+      "predicted_class": "hamburger",
+      "confidence": 0.8874546885490417,
+      "true_class_confidence": 0.07550964504480362
+    }
+  ]
+}

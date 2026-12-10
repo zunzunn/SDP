@@ -16,7 +16,7 @@ Build an image-based food category classifier using Food-101, with a simple uplo
 - Add automated tests for checkpoint round-tripping and API behavior.
 - After Sparsh supplies the final data audit, run the agreed experiment and record its settings and checkpoint path.
 
-### Sparsh — data and evaluation
+### Sparsh — data and evaluation (implemented)
 
 - Obtain Food-101 from its public source via the training command or torchvision; do not commit images to Git.
 - Confirm class names, official split sizes, corrupt-image count, and per-class counts. Document the download source and license/usage notes in `docs/data.md`.
@@ -24,7 +24,7 @@ Build an image-based food category classifier using Food-101, with a simple uplo
 - Keep the official test set untouched during model selection. If tuning, split only the training partition into train/validation with a fixed seed.
 - Evaluate the final checkpoint on the untouched test set: top-1 accuracy, top-5 accuracy, per-class precision/recall/F1, confusion matrix, and at least ten correctly/incorrectly classified sample images.
 - Put the evaluation script, metrics, confusion matrix, and a short limitations section in `evaluation/`; report the exact checkpoint and command used. Never commit the full dataset.
-- Acceptance: someone else can reproduce the evaluation from the documented command and obtain comparable numbers.
+- Acceptance: someone else can reproduce the evaluation from the documented command and obtain comparable numbers. *(Verified: see [docs/data.md](docs/data.md) and [evaluation/README.md](evaluation/README.md).)*
 
 ### Saket — interface and integration
 

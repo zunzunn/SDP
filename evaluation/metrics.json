@@ -1,0 +1,99 @@
+{
+  "checkpoint": "artifacts/food_model.pt",
+  "dataset": "food101",
+  "num_classes": 5,
+  "classes": [
+    "hamburger",
+    "ice_cream",
+    "pizza",
+    "spaghetti_bolognese",
+    "sushi"
+  ],
+  "test_samples": 1250,
+  "correct_count": 1177,
+  "incorrect_count": 73,
+  "top1_accuracy": 0.9416,
+  "top5_accuracy": 1.0,
+  "top5_k_used": 5,
+  "macro_avg": {
+    "precision": 0.9426237721559358,
+    "recall": 0.9416,
+    "f1-score": 0.9413131266866722,
+    "support": 1250.0
+  },
+  "weighted_avg": {
+    "precision": 0.9426237721559358,
+    "recall": 0.9416,
+    "f1-score": 0.9413131266866721,
+    "support": 1250.0
+  },
+  "per_class": {
+    "hamburger": {
+      "precision": 0.9605263157894737,
+      "recall": 0.876,
+      "f1-score": 0.9163179916317992,
+      "support": 250.0
+    },
+    "ice_cream": {
+      "precision": 0.9547325102880658,
+      "recall": 0.928,
+      "f1-score": 0.9411764705882354,
+      "support": 250.0
+    },
+    "pizza": {
+      "precision": 0.9285714285714286,
+      "recall": 0.988,
+      "f1-score": 0.9573643410852714,
+      "support": 250.0
+    },
+    "spaghetti_bolognese": {
+      "precision": 0.9595141700404858,
+      "recall": 0.948,
+      "f1-score": 0.9537223340040242,
+      "support": 250.0
+    },
+    "sushi": {
+      "precision": 0.9097744360902256,
+      "recall": 0.968,
+      "f1-score": 0.937984496124031,
+      "support": 250.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      219,
+      7,
+      3,
+      7,
+      14
+    ],
+    [
+      5,
+      232,
+      3,
+      1,
+      9
+    ],
+    [
+      1,
+      0,
+      247,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
+      8,
+      237,
+      1
+    ],
+    [
+      2,
+      1,
+      5,
+      0,
+      242
+    ]
+  ]
+}
