@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Recognition Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#upload-form">Skip to upload form</a>
+
+  <header class="site-header">
+    <h1>Food Recognition</h1>
+    <p id="health" class="badge badge-checking" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="health-text">Checking API…</span>
+    </p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="upload-heading">
+      <h2 id="upload-heading">Upload a photo</h2>
+      <form id="upload-form" novalidate>
+        <div id="drop-zone" class="drop-zone">
+          <label for="file-input" class="drop-label">
+            <span class="drop-title">Choose an image</span>
+            <span class="drop-hint">or drop it here · JPEG, PNG or WebP · up to 10&nbsp;MB</span>
+          </label>
+          <input id="file-input" name="file" type="file" accept="image/jpeg,image/png,image/webp"
+                 aria-describedby="file-error">
+        </div>
+
+        <p id="file-error" class="error" role="alert" hidden></p>
+
+        <figure id="preview" class="preview" hidden>
+          <!-- app.js inserts the preview <img> here once a file is chosen -->
+          <figcaption id="preview-caption"></figcaption>
+        </figure>
+
+        <div class="actions">
+          <button id="submit" type="submit" disabled>Identify food</button>
+          <button id="clear" type="button" class="secondary" hidden>Clear</button>
+          <span id="spinner" class="spinner" hidden aria-hidden="true"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-card" class="card" aria-labelledby="results-heading" aria-live="polite" hidden>
+      <h2 id="results-heading">Result</h2>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div id="results" hidden>
+        <p id="summary" class="summary"></p>
+        <p id="low-confidence" class="warning" hidden>
+          The model is not confident. The photo may show something it was not trained to recognise.
+        </p>
+        <ol id="prediction-list" class="predictions"></ol>
+      </div>
+    </section>
+
+    <details class="card settings">
+      <summary>Connection settings</summary>
+      <label for="api-url">API address</label>
+      <div class="row">
+        <input id="api-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+        <button id="api-save" type="button" class="secondary">Save</button>
+      </div>
+      <p class="hint">Stored in this browser only. You can also open the page with <code>?api=http://host:port</code>.</p>
+    </details>
+  </main>
+
+  <footer>Trained on Food-101 · predictions are suggestions only</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ Build an image-based food category classifier using Food-101, with a simple uplo
 - Put the evaluation script, metrics, confusion matrix, and a short limitations section in `evaluation/`; report the exact checkpoint and command used. Never commit the full dataset.
 - Acceptance: someone else can reproduce the evaluation from the documented command and obtain comparable numbers. *(Verified: see [docs/data.md](docs/data.md) and [evaluation/README.md](evaluation/README.md).)*
 
-### Saket — interface and integration
+### Saket — interface and integration (implemented)
 
 - Create a small, responsive upload page in `web/` with image preview, submit action, loading state, and clear error messages.
 - Call `POST /predict` as multipart form data with field name `file`, show the top predictions as percentages, and display the chosen image.

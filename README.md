@@ -10,7 +10,7 @@ See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full three-person task list, mile
 | --- | --- | --- |
 | You | Model training, saved checkpoints, prediction API | Implemented here |
 | Sparsh | Food-101 data preparation, quality checks, evaluation report | Implemented ([docs/data.md](docs/data.md), [evaluation/README.md](evaluation/README.md)) |
-| Saket | Upload interface, API integration, end-to-end demo | Planned |
+| Saket | Upload interface, API integration, end-to-end demo | Implemented ([web/README.md](web/README.md)) |
 
 ## Quick start
 
@@ -36,6 +36,8 @@ Start the API after a checkpoint exists:
 FOOD_MODEL_PATH=artifacts/food_model.pt uvicorn food_recognition.api:app --reload
 curl -F "file=@sample.jpg" http://127.0.0.1:8000/predict
 ```
+
+Open the upload page with `python3 -m http.server 5173 --directory web` (see [web/README.md](web/README.md)). The API allows browser calls from `http://localhost:5173` and `http://127.0.0.1:5173`; set `FOOD_CORS_ORIGINS` (comma-separated) to allow other origins.
 
 `GET /health` shows whether a checkpoint is available. `POST /predict` accepts a JPEG, PNG, or WebP image of at most 10 MB and returns the top categories and probabilities. API docs are at `/docs`.
 

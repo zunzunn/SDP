@@ -16,6 +16,17 @@ def test_checkpoint_and_prediction(tmp_path):
     assert abs(sum(item["confidence"] for item in results) - 1) < 1e-5
 
 
+def test_cors_allows_local_web_ui_only():
+    client = TestClient(app)
+    allowed = client.get("/health", headers={"Origin": "http://localhost:5173"})
+    assert allowed.headers["access-control-allow-origin"] == "http://localhost:5173"
+    other = client.get("/health", headers={"Origin": "http://evil.example"})
+    assert "access-control-allow-origin" not in other.headers
+    preflight = client.options("/predict", headers={
+        "Origin": "http://127.0.0.1:5173", "Access-Control-Request-Method": "POST"})
+    assert preflight.status_code == 200
+
+
 def test_api_validates_and_predicts(tmp_path, monkeypatch):
     path = tmp_path / "model.pt"
     save_checkpoint(path, make_model(2), ["pizza", "sushi"])
