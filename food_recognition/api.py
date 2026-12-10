@@ -14,6 +14,7 @@ MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 SUPPORTED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 # Origins of the local web UI (see web/README.md). Override with a comma-separated
 # FOOD_CORS_ORIGINS list; no production origin is hard-coded.
+# FastAPI/Starlette version note: keep starlette>=0.27,<1 to avoid on_startup TypeError
 DEFAULT_CORS_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
 app = FastAPI(title="Food Recognition API")
 app.add_middleware(
