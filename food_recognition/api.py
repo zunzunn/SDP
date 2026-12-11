@@ -8,6 +8,8 @@ from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, UnidentifiedImageError
 
+from security import integrity
+
 from .model import load_checkpoint, predict
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
@@ -27,7 +29,11 @@ app.add_middleware(
 
 @lru_cache(maxsize=1)
 def get_model():
-    return load_checkpoint(os.environ.get("FOOD_MODEL_PATH", "artifacts/food_model.pt"))
+    path = os.environ.get("FOOD_MODEL_PATH", "artifacts/food_model.pt")
+    # If a trusted hash file sits next to the model, refuse a model that was changed.
+    if integrity.hash_file_for(path).exists() and not integrity.verify(path):
+        raise ValueError("Model file does not match its trusted SHA-256 hash")
+    return load_checkpoint(path)
 
 
 @app.get("/health")

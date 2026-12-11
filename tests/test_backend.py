@@ -42,3 +42,20 @@ def test_api_validates_and_predicts(tmp_path, monkeypatch):
     assert response.status_code == 200
     assert len(response.json()["predictions"]) == 2
     get_model.cache_clear()
+
+
+def test_api_refuses_model_that_does_not_match_its_hash(tmp_path, monkeypatch):
+    from security import integrity
+    path = tmp_path / "model.pt"
+    save_checkpoint(path, make_model(2), ["pizza", "sushi"])
+    integrity.write_hash(path)
+    monkeypatch.setenv("FOOD_MODEL_PATH", str(path))
+    get_model.cache_clear()
+    client = TestClient(app)
+    assert client.get("/health").json() == {"status": "ready"}
+    data = bytearray(path.read_bytes())
+    data[len(data) // 2] ^= 1
+    path.write_bytes(bytes(data))
+    get_model.cache_clear()
+    assert client.get("/health").json() == {"status": "model_unavailable"}
+    get_model.cache_clear()
