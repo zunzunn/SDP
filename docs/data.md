@@ -55,3 +55,19 @@ Per [PROJECT_PLAN.md](../PROJECT_PLAN.md), the pipeline supports all 101 Food-10
 **Audit takeaways**:
 - All 101 Food-101 classes (see full alphabetical list in [evaluation/data_audit.json](../evaluation/data_audit.json)) are perfectly balanced at 750 train and 250 test images per class with zero missing or corrupt JPEGs.
 - 3 training images are single-channel grayscale (`L` mode); both `torchvision.datasets.Food101` (`pil_loader`) and `food_recognition.model.predict` (`image.convert("RGB")`) convert inputs to 3-channel RGB before normalization.
+
+## 5. The `not_food` class (6-class demo model)
+
+A model trained only on the five foods must pick one of them for *any* photo (a portrait can come back as "ice cream, 99.5%"). To let the demo say "this is not one of our 5 foods", a sixth class `not_food` was added, with 750 train and 250 test photos like every other class.
+
+| Half | Train | Test | Source |
+| --- | ---: | ---: | --- |
+| Other foods | 375 | 125 | Random photos of the other 96 Food-101 classes, taken from the Food-101 train shards (train) and the official test/validation shards (test). Seeded (`42`). |
+| Non-food photos | 375 | 125 | 100 faces ([`nielsr/CelebA-faces`](https://huggingface.co/datasets/nielsr/CelebA-faces)), 100 cars ([`tanganke/stanford_cars`](https://huggingface.co/datasets/tanganke/stanford_cars)), 100 pets ([`visual-layer/oxford-iiit-pet-vl-enriched`](https://huggingface.co/datasets/visual-layer/oxford-iiit-pet-vl-enriched)), 200 scenes ([`tanganke/sun397`](https://huggingface.co/datasets/tanganke/sun397), with restaurant/kitchen/bakery-type scenes removed). |
+
+- Build with `python scripts/build_not_food.py other` (needs `data/hf/` and `pyarrow`) and `python scripts/build_not_food.py photos` (downloads ~500 images). The images are not committed (`data/` is ignored). The first three datasets are used for research/education only; check each dataset page before any other use.
+- The five foods keep their official Food-101 train/test split; `not_food` photos never appear in their folders.
+- Train with `python -m food_recognition.train --dataset folders --data-root data --output artifacts/food_model.pt --epochs 5 --val-fraction 0.1 --seed 42` (no `--classes`, so all six folders are used). Class order is alphabetical: `hamburger, ice_cream, not_food, pizza, spaghetti_bolognese, sushi`.
+- Evaluate with `--dataset folders`. `python -m evaluation.evaluate --dataset food101` will refuse a 6-class checkpoint because Food-101 has no `not_food` class.
+- Results on the 1,500 test photos: **88.67% overall** (the five foods alone: 92.64% correct, 3.36% wrongly called `not_food`, 4.00% confused with another food). Of the non-food test photos, faces, cars and scenes were rejected 100% of the time and pets 90%; of the *other foods*, only 39% were rejected, because they genuinely look like food (hot dogs, lasagne, etc. are easily mistaken for hamburger or pasta).
+- The earlier 5-class checkpoint (95.52% on its 1,250 test photos) is kept locally as `artifacts/food_model_5class.pt`.

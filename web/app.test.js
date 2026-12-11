@@ -3,7 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
-  validateFile, normalizeApiUrl, formatLabel, formatPercent,
+  validateFile, normalizeApiUrl, formatLabel, formatPercent, describeTop,
   describeHttpError, checkHealth, requestPrediction,
 } = require("./app.js");
 
@@ -31,6 +31,14 @@ test("normalizeApiUrl keeps origin/path, drops trailing slashes, rejects junk", 
   assert.equal(normalizeApiUrl("javascript:alert(1)"), null);
   assert.equal(normalizeApiUrl("not a url"), null);
   assert.equal(normalizeApiUrl(""), null);
+});
+
+test("describeTop treats not_food as 'not one of our foods', not a guess", () => {
+  assert.equal(describeTop({ class_name: "pizza", confidence: 0.91 }), "Best guess: Pizza (91.0% confidence)");
+  assert.equal(
+    describeTop({ class_name: "not_food", confidence: 0.995 }),
+    "This doesn't look like one of our 5 foods (99.5% sure).",
+  );
 });
 
 test("formatting helpers", () => {

@@ -22,6 +22,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+The demo model has six classes: the five foods plus `not_food`, so it can say "this is not one of our foods" (see [docs/data.md](docs/data.md) section 5 for how that class is built).
+
 Train on Food-101 (the first run downloads several GB). `--classes` is useful for a small demo; omit it for all 101 categories.
 
 ```bash

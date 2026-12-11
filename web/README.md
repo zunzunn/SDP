@@ -8,6 +8,7 @@ What it does:
 - Sends it to `POST /predict` as multipart field `file` and lists the top predictions as percentages.
 - Shows the API state (`API ready`, `API running, model not loaded`, or `API unreachable`) and re-checks every 15 seconds.
 - Shows "predictions are suggestions only" in the footer and warns when the top confidence is below 60%.
+- Shows "This doesn't look like one of our 5 foods" when the model's top answer is `not_food` (people, cars, scenes, other foods). Other foods are only partly caught, so treat this as a helper, not a guarantee.
 - Shows a specific message for each failure: wrong file type, file too large, empty file, API unreachable, model unavailable (503), timeout.
 
 ## Run it locally

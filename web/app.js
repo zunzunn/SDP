@@ -44,6 +44,18 @@ function formatLabel(className) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+const NOT_FOOD_CLASS = "not_food";
+
+/* One line for the top prediction. "not_food" means the model thinks the photo is not
+ * one of the foods it was trained on, so it must not be shown as a food guess. */
+function describeTop(top) {
+  const sure = formatPercent(top.confidence);
+  if (top.class_name === NOT_FOOD_CLASS) {
+    return `This doesn't look like one of our 5 foods (${sure} sure).`;
+  }
+  return `Best guess: ${formatLabel(top.class_name)} (${sure} confidence)`;
+}
+
 function formatPercent(confidence) {
   const pct = Math.max(0, Math.min(1, confidence)) * 100;
   return pct >= 99.95 ? "100%" : pct < 0.05 ? "0%" : `${pct.toFixed(1)}%`;
@@ -215,8 +227,8 @@ function initApp() {
     els.results.hidden = false;
     const sorted = [...predictions].sort((a, b) => b.confidence - a.confidence);
     const top = sorted[0];
-    els.summary.textContent = `Best guess: ${formatLabel(top.class_name)} (${formatPercent(top.confidence)} confidence)`;
-    els.lowConfidence.hidden = top.confidence >= LOW_CONFIDENCE;
+    els.summary.textContent = describeTop(top);
+    els.lowConfidence.hidden = top.class_name === NOT_FOOD_CLASS || top.confidence >= LOW_CONFIDENCE;
     els.list.replaceChildren(...sorted.map((item, index) => {
       const row = document.createElement("li");
       row.className = "prediction-row" + (index === 0 ? " top" : "");
@@ -310,7 +322,7 @@ if (typeof document !== "undefined") {
   initApp();
 } else if (typeof module !== "undefined") {
   module.exports = {
-    validateFile, normalizeApiUrl, formatLabel, formatPercent,
+    validateFile, normalizeApiUrl, formatLabel, formatPercent, describeTop,
     describeHttpError, checkHealth, requestPrediction,
   };
 }
