@@ -2,6 +2,7 @@
   "classes": [
     "hamburger",
     "ice_cream",
+    "not_food",
     "pizza",
     "spaghetti_bolognese",
     "sushi"
@@ -19,66 +20,66 @@
     "seed": 42
   },
   "integrity": {
-    "sha256": "b69ae05965cd2ea99e6642f6103b35e0f45da13111d77de3407425f6867e099e",
+    "sha256": "3b71db307bfe427797ded77ef06ea2745493afa7d0c306d0e6a8ff8fd2a11d8d",
     "genuine_file_passes": true,
     "tampered_file_passes": false
   },
   "baseline": {
-    "images": 1250,
-    "clean_accuracy": 95.52,
-    "clean_accuracy_with_blur": 92.24,
-    "false_positive_rate_of_detector": 5.52,
+    "images": 1500,
+    "clean_accuracy": 88.67,
+    "clean_accuracy_with_blur": 85.27,
+    "false_positive_rate_of_detector": 9.2,
     "pgd_4_255": {
       "accuracy": 0.0,
       "attack_success_rate": 100.0,
-      "accuracy_with_blur": 7.04
+      "accuracy_with_blur": 8.6
     },
     "fgsm_2_255": {
-      "accuracy": 7.84,
-      "attack_success_rate": 91.79,
-      "accuracy_with_blur": 39.6,
-      "detection_rate": 36.72
+      "accuracy": 7.53,
+      "attack_success_rate": 91.5,
+      "accuracy_with_blur": 30.33,
+      "detection_rate": 32.87
     },
     "fgsm_4_255": {
-      "accuracy": 7.28,
-      "attack_success_rate": 92.38,
-      "accuracy_with_blur": 21.92,
-      "detection_rate": 22.8
+      "accuracy": 7.53,
+      "attack_success_rate": 91.65,
+      "accuracy_with_blur": 17.27,
+      "detection_rate": 25.87
     },
     "fgsm_8_255": {
-      "accuracy": 12.4,
-      "attack_success_rate": 87.1,
-      "accuracy_with_blur": 16.32,
-      "detection_rate": 23.04
+      "accuracy": 10.73,
+      "attack_success_rate": 88.87,
+      "accuracy_with_blur": 12.73,
+      "detection_rate": 32.13
     }
   },
   "robust": {
-    "images": 1250,
-    "clean_accuracy": 92.0,
-    "clean_accuracy_with_blur": 87.12,
-    "false_positive_rate_of_detector": 9.68,
+    "images": 1500,
+    "clean_accuracy": 86.87,
+    "clean_accuracy_with_blur": 81.53,
+    "false_positive_rate_of_detector": 9.33,
     "pgd_4_255": {
-      "accuracy": 0.08,
-      "attack_success_rate": 99.91,
-      "accuracy_with_blur": 35.2
+      "accuracy": 0.0,
+      "attack_success_rate": 100.0,
+      "accuracy_with_blur": 29.27
     },
     "fgsm_2_255": {
-      "accuracy": 51.44,
-      "attack_success_rate": 44.87,
-      "accuracy_with_blur": 64.16,
-      "detection_rate": 27.12
+      "accuracy": 46.27,
+      "attack_success_rate": 47.43,
+      "accuracy_with_blur": 59.93,
+      "detection_rate": 27.13
     },
     "fgsm_4_255": {
-      "accuracy": 47.6,
-      "attack_success_rate": 49.04,
-      "accuracy_with_blur": 57.2,
-      "detection_rate": 22.0
+      "accuracy": 41.07,
+      "attack_success_rate": 53.49,
+      "accuracy_with_blur": 51.07,
+      "detection_rate": 23.8
     },
     "fgsm_8_255": {
-      "accuracy": 43.12,
-      "attack_success_rate": 53.74,
-      "accuracy_with_blur": 50.32,
-      "detection_rate": 22.48
+      "accuracy": 33.87,
+      "attack_success_rate": 62.09,
+      "accuracy_with_blur": 44.47,
+      "detection_rate": 37.0
     }
   }
 }

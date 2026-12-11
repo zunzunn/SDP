@@ -71,7 +71,7 @@ Full metadata for the selected samples is stored in [samples.json](samples.json)
 
 ## 6. Known Limitations
 
-1. **5-class closed-world demo scope**: A checkpoint trained on 5 classes will always distribute 100% probability across those 5 classes, even if a user uploads an unrelated food (e.g., salad or tacos) or a non-food object.
+1. **Closed-world demo scope**: The metrics in this folder are for the earlier 5-class checkpoint. The current demo model has a sixth class, `not_food` (see [docs/data.md](../docs/data.md) section 5), which catches most ordinary non-food photos (about 98% of faces, cars, pets and scenes) but only about 39% of other foods, so an unfamiliar food such as salad or tacos can still be labelled as one of the five. Evaluate it with `--dataset folders`; its results (88.67% on 1,500 test photos, 92.64% on the five foods) are in `SDP_Final_Report.docx` and `docs/data.md`.
 2. **Single-category prediction**: The classifier outputs one top category per image and cannot detect multiple foods on the same plate.
 3. **No nutritional, allergen, or ingredient claims**: Confidence scores reflect visual similarity to Food-101 categories only and must be presented as suggestions, not guarantees.
 4. **Top-5 metric interpretation**: Top-5 accuracy equals `100%` by definition when `num_classes == 5`; top-5 becomes meaningful when training and evaluating across all 101 Food-101 classes.
